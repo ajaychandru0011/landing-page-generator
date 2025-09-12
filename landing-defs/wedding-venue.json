@@ -1,0 +1,36 @@
+{
+  "slug": "wedding-venue-mumbai",
+  "title": "Luxury Wedding Venue — Mumbai",
+  "meta": {
+    "title": "Luxury wedding venue in Mumbai",
+    "description": "Book a luxury wedding venue..."
+  },
+  "layout": ["Hero", "Features", "Form", "CTA"],
+  "components": {
+    "Hero": {
+      "heading": "Your dream wedding in Mumbai",
+      "subheading": "Luxury venue, bespoke service",
+      "backgroundImage": "/images/venue-hero.jpg",
+      "cta": { "text": "Get Quote", "href": "/contact" }
+    },
+    "Features": {
+      "heading": "What we offer",
+      "items": [
+        { "title": "Full service", "desc": "Decor, catering, music" },
+        { "title": "Custom menus", "desc": "Curated per guest" },
+        { "title": "Stay packages", "desc": "Onsite accomodation" }
+      ]
+    },
+    "Form": {
+      "api": "leadForm"
+    },
+    "CTA": {
+      "heading": "Ready to book?",
+      "paragraph": "Contact our events team",
+      "cta": { "text": "Contact us", "href": "/contact" }
+    }
+  },
+  "apis": {
+    "leadForm": { "endpoint": "/api/leads" }
+  }
+}

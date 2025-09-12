@@ -1,4 +1,15 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Multi-Landing Site Generator
+
+A powerful Next.js application that generates multiple landing pages from JSON definition files. Create beautiful, customizable landing pages without writing code.
+
+## Features
+
+- **JSON-Driven:** Create landing pages by simply defining JSON files
+- **Component Library:** Pre-built components for common landing page sections
+- **Dynamic Routing:** Each landing page gets its own URL based on the slug
+- **Form Handling:** Built-in API for handling lead forms
+- **Responsive Design:** All pages look great on any device
+- **SEO Optimized:** Automatic metadata generation from JSON definitions
 
 ## Getting Started
 
@@ -8,29 +19,97 @@ First, run the development server:
 npm run dev
 # or
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the home page.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Creating Landing Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Landing pages are defined by JSON files in the `landing-defs/` directory. Each JSON file represents one landing page.
 
-## Learn More
+### JSON Structure
 
-To learn more about Next.js, take a look at the following resources:
+```json
+{
+  "slug": "unique-page-slug",
+  "title": "Landing Page Title",
+  "meta": {
+    "title": "SEO Title",
+    "description": "SEO Description"
+  },
+  "layout": ["Hero", "Features", "Form", "CTA"],
+  "components": {
+    "Hero": {
+      "heading": "Main Headline",
+      "subheading": "Supporting text",
+      "backgroundImage": "/images/my-image.jpg",
+      "cta": { "text": "Button Text", "href": "/action-url" }
+    },
+    "Features": {
+      "heading": "Features Heading",
+      "items": [
+        { "title": "Feature 1", "desc": "Description 1" },
+        { "title": "Feature 2", "desc": "Description 2" }
+      ]
+    },
+    "Form": {
+      "api": "leadForm"
+    },
+    "CTA": {
+      "heading": "Call to action heading",
+      "paragraph": "Supporting text",
+      "cta": { "text": "Button Text", "href": "/action-url" }
+    }
+  },
+  "apis": {
+    "leadForm": { "endpoint": "/api/leads" }
+  }
+}
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Available Components
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Hero** - Main banner with heading and CTA
 
-## Deploy on Vercel
+   - `heading` - Main headline
+   - `subheading` - Supporting text
+   - `backgroundImage` - URL to background image
+   - `cta` - Button configuration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. **Features** - Grid of feature items
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   - `heading` - Section heading
+   - `items` - Array of feature objects with title and desc
+
+3. **Form** - Lead capture form
+
+   - `api` - API endpoint configuration
+
+4. **CTA** - Call to action section
+   - `heading` - CTA heading
+   - `paragraph` - Supporting text
+   - `cta` - Button configuration
+
+## Extending the System
+
+### Adding New Components
+
+1. Create a new component in `app/components/Landing/`
+2. Add it to the `COMPONENT_MAP` in `Factory.jsx`
+3. Use it in your JSON layout
+
+### Customizing Styles
+
+All components use shadcn/ui primitives and Tailwind CSS for styling.
+
+## Deployment
+
+Deploy to Vercel or your preferred hosting platform for static sites.
+
+```bash
+npm run build
+```
+
+## License
+
+MIT
