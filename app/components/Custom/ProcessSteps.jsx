@@ -1,48 +1,155 @@
+"use client";
+
 import React from "react";
-import { Card } from "../../components/ui/card";
+import {
+  Box,
+  Container,
+  Heading,
+  SimpleGrid,
+  Text,
+  Flex,
+  useColorModeValue,
+  Center,
+  Card as ChakraCard,
+  CardBody,
+} from "@chakra-ui/react";
 
 export default function ProcessSteps({ heading, steps = [] }) {
-  return (
-    <section className="py-16 bg-surface-2">
-      <div className="container mx-auto px-6">
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <h2 className="text-3xl font-bold relative inline-block">
-            {heading}
-            <span className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-1/3 h-1 bg-primary rounded-full"></span>
-          </h2>
-        </div>
+  const primaryColor = useColorModeValue("primary.500", "primary.500");
+  const secondaryColor = useColorModeValue("secondary.500", "secondary.500");
+  const textColor = useColorModeValue("accent.400", "accent.400");
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+  return (
+    <Box
+      as="section"
+      py={16}
+      bg="neutral.900"
+      position="relative"
+      overflow="hidden"
+    >
+      {/* Background gradient effects */}
+      <Box
+        position="absolute"
+        top="10%"
+        right="-10%"
+        width="500px"
+        height="500px"
+        borderRadius="full"
+        bg="primary.900"
+        filter="blur(100px)"
+        opacity={0.05}
+        zIndex={0}
+      />
+
+      <Container maxW="container.xl" px={6} position="relative" zIndex={1}>
+        <Box maxW="3xl" mx="auto" textAlign="center" mb={16}>
+          <Heading
+            as="h2"
+            fontSize={{ base: "3xl", md: "4xl" }}
+            fontWeight="bold"
+            position="relative"
+            display="inline-block"
+            color="white"
+            letterSpacing="-0.02em"
+            _after={{
+              content: '""',
+              position: "absolute",
+              bottom: "-16px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "80px",
+              height: "4px",
+              bgGradient: `linear(to-r, ${primaryColor}, ${secondaryColor})`,
+              borderRadius: "full",
+            }}
+          >
+            {heading}
+          </Heading>
+        </Box>
+
+        <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={8}>
           {steps.map((step, index) => (
-            <Card
+            <ChakraCard
               key={index}
-              className="relative group hover:-translate-y-2 transition-transform duration-300"
+              position="relative"
+              transition="transform 0.3s"
+              _hover={{ transform: "translateY(-8px)" }}
+              variant="outline"
+              bg="background.card"
+              borderColor="accent.400"
+              boxShadow="0 4px 20px rgba(0, 0, 0, 0.3)"
+              role="group"
             >
               {/* Number indicator */}
-              <div className="absolute -top-4 -left-4 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold bg-primary shadow-lg group-hover:scale-110 transition-transform duration-300">
+              <Box
+                position="absolute"
+                top="-16px"
+                left="-16px"
+                w="48px"
+                h="48px"
+                borderRadius="full"
+                bg={index % 2 === 0 ? "primary.500" : "secondary.500"}
+                boxShadow="lg"
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                color="white"
+                fontWeight="bold"
+                fontSize="lg"
+                transition="transform 0.3s"
+                _groupHover={{ transform: "scale(1.1)" }}
+              >
                 {index + 1}
-              </div>
+              </Box>
 
-              <div className="p-6 pt-8">
-                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors duration-300">
+              <CardBody pt={8} p={6}>
+                <Heading
+                  as="h3"
+                  fontSize="xl"
+                  fontWeight="bold"
+                  mb={3}
+                  color="white"
+                  transition="color 0.3s"
+                  _groupHover={{
+                    color: index % 2 === 0 ? "primary.400" : "secondary.400",
+                  }}
+                >
                   {step.title}
-                </h3>
-                <p className="text-text-secondary">{step.description}</p>
-              </div>
+                </Heading>
+                <Text color={textColor}>{step.description}</Text>
+              </CardBody>
 
               {/* Connection line except for the last item */}
               {index < steps.length - 1 && (index + 1) % 3 !== 0 && (
-                <div className="hidden lg:block absolute top-1/2 -right-4 w-8 h-0.5 bg-primary/50"></div>
+                <Box
+                  display={{ base: "none", lg: "block" }}
+                  position="absolute"
+                  top="50%"
+                  right="-16px"
+                  w="32px"
+                  h="2px"
+                  bg={index % 2 === 0 ? "primary.500" : "secondary.500"}
+                  opacity={0.5}
+                />
               )}
 
               {/* Connection line for rows */}
               {index < steps.length - 3 && (
-                <div className="hidden lg:block absolute left-1/2 -bottom-4 h-8 w-0.5 bg-primary/50"></div>
+                <Box
+                  display={{ base: "none", lg: "block" }}
+                  position="absolute"
+                  left="50%"
+                  bottom="-16px"
+                  h="32px"
+                  w="2px"
+                  bg={index % 2 === 0 ? "primary.500" : "secondary.500"}
+                  opacity={0.5}
+                />
               )}
-            </Card>
+            </ChakraCard>
           ))}
-        </div>
-      </div>
-    </section>
+        </SimpleGrid>
+      </Container>
+    </Box>
   );
 }

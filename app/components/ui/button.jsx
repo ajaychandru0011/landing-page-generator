@@ -1,36 +1,53 @@
 "use client";
 
 import * as React from "react";
+import { Button as ChakraButton, forwardRef } from "@chakra-ui/react";
 
-const Button = React.forwardRef(
+const Button = forwardRef(
   (
     { className, variant = "default", size = "default", asChild, ...props },
     ref
   ) => {
-    const Comp = asChild ? props.children?.type || "button" : "button";
+    const Comp = asChild
+      ? ChakraButton.withComponent(props.children?.type || "button")
+      : ChakraButton;
 
-    const variants = {
-      default: "btn-gradient text-white shadow-sm",
-      secondary: "bg-secondary hover:bg-secondary-600 text-white shadow-sm",
-      outline: "border-2 border-primary text-primary hover:bg-primary/10",
-      ghost: "bg-transparent text-primary hover:bg-primary/10",
-      link: "text-primary underline-offset-4 hover:underline bg-transparent",
+    // Map our custom variants to Chakra UI variants
+    const variantMapping = {
+      default: { colorScheme: "primary", variant: "solid" },
+      secondary: { colorScheme: "secondary", variant: "solid" },
+      outline: { colorScheme: "primary", variant: "outline" },
+      ghost: { colorScheme: "primary", variant: "ghost" },
+      link: { colorScheme: "primary", variant: "link" },
     };
 
-    const sizes = {
-      default: "h-10 px-4 py-2 text-sm",
-      sm: "h-8 px-3 py-1 text-xs",
-      lg: "h-12 px-6 py-3 text-base",
-      icon: "h-10 w-10 p-2",
+    // Map our custom sizes to Chakra UI sizes
+    const sizeMapping = {
+      default: "md",
+      sm: "sm",
+      lg: "lg",
+      icon: { h: "10", w: "10", p: "2" },
     };
+
+    const chakraVariant = variantMapping[variant]?.variant || "solid";
+    const chakraColorScheme = variantMapping[variant]?.colorScheme || "primary";
+    const chakraSize =
+      typeof sizeMapping[size] === "string" ? sizeMapping[size] : "md";
+    const additionalProps =
+      typeof sizeMapping[size] === "object" ? sizeMapping[size] : {};
 
     return (
       <Comp
-        className={`inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ${
-          variants[variant]
-        } ${sizes[size]} ${className || ""}`}
+        colorScheme={chakraColorScheme}
+        variant={chakraVariant}
+        size={chakraSize}
+        {...additionalProps}
+        className={className}
         ref={ref}
         {...props}
+        transition="all 0.2s"
+        _hover={{ transform: "translateY(-1px)" }}
+        _active={{ transform: "translateY(0)" }}
       />
     );
   }

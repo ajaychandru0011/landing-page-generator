@@ -1,16 +1,38 @@
+"use client";
+
 import React from "react";
-import { Button } from "../../components/ui/button";
+import {
+  Box,
+  Container,
+  Heading,
+  Text,
+  Button,
+  Link,
+  useColorModeValue,
+} from "@chakra-ui/react";
 
 export default function CTA({ heading = "", paragraph = "", cta = {} }) {
   return (
-    <section className="py-20">
-      <div
-        className="container mx-auto px-6 rounded-2xl overflow-hidden relative"
-        style={{
-          background: `linear-gradient(135deg, rgb(var(--color-primary)/0.9) 0%, rgb(var(--color-primary-dark)/0.95) 100%)`,
-        }}
+    <Box
+      as="section"
+      py={20}
+      bg="neutral.900"
+      position="relative"
+      overflow="hidden"
+    >
+      <Container
+        maxW="container.xl"
+        px={6}
+        borderRadius="2xl"
+        overflow="hidden"
+        position="relative"
+        bgGradient="linear(135deg, secondary.700/0.9, secondary.900/0.95)"
+        boxShadow="0 20px 60px rgba(0, 0, 0, 0.5)"
+        borderWidth="1px"
+        borderColor="secondary.600"
       >
-        <div className="absolute top-0 right-0 opacity-10">
+        {/* Decorative shape */}
+        <Box position="absolute" top={0} right={0} opacity={0.1}>
           <svg
             width="400"
             height="400"
@@ -23,33 +45,82 @@ export default function CTA({ heading = "", paragraph = "", cta = {} }) {
               transform="translate(100 100)"
             />
           </svg>
-        </div>
+        </Box>
 
-        <div className="py-16 px-6 md:px-12 relative z-10 text-center max-w-3xl mx-auto">
+        {/* Subtle glow effect */}
+        <Box
+          position="absolute"
+          top="30%"
+          left="5%"
+          width="300px"
+          height="300px"
+          borderRadius="full"
+          bg="secondary.500"
+          filter="blur(80px)"
+          opacity={0.1}
+          zIndex={0}
+        />
+
+        <Box
+          py={16}
+          px={{ base: 6, md: 12 }}
+          position="relative"
+          zIndex={10}
+          textAlign="center"
+          maxW="3xl"
+          mx="auto"
+        >
           {heading && (
-            <h3 className="text-3xl md:text-4xl font-bold text-white">
+            <Heading
+              as="h3"
+              fontSize={{ base: "3xl", md: "4xl", lg: "5xl" }}
+              fontWeight="bold"
+              color="white"
+              letterSpacing="-0.02em"
+              mb={4}
+            >
               {heading}
-            </h3>
+            </Heading>
           )}
 
           {paragraph && (
-            <p className="mt-4 text-white/90 text-lg md:text-xl">{paragraph}</p>
+            <Text
+              mt={4}
+              color="accent.400"
+              fontSize={{ base: "lg", md: "xl" }}
+              maxW="2xl"
+              mx="auto"
+              lineHeight="tall"
+            >
+              {paragraph}
+            </Text>
           )}
 
           {cta?.text && (
-            <div className="mt-10">
+            <Box mt={10}>
               <Button
-                variant="secondary"
+                as={Link}
+                href={cta.href || "#"}
+                colorScheme="primary"
                 size="lg"
-                className="px-8 py-6 text-base font-medium shadow-lg hover:shadow-xl transition-all"
-                asChild
+                px={10}
+                py={7}
+                fontSize="md"
+                fontWeight="bold"
+                borderRadius="md"
+                boxShadow="0 10px 30px rgba(52, 168, 127, 0.3)"
+                _hover={{
+                  boxShadow: "0 15px 35px rgba(52, 168, 127, 0.4)",
+                  transform: "translateY(-2px)",
+                }}
+                transition="all 0.3s"
               >
-                <a href={cta.href || "#"}>{cta.text}</a>
+                {cta.text}
               </Button>
-            </div>
+            </Box>
           )}
-        </div>
-      </div>
-    </section>
+        </Box>
+      </Container>
+    </Box>
   );
 }

@@ -1,41 +1,153 @@
+"use client";
+
 import React from "react";
 import {
+  Box,
+  Container,
+  Heading,
+  SimpleGrid,
   Card,
   CardHeader,
-  CardTitle,
-  CardContent,
-} from "../../components/ui/card";
+  CardBody,
+  useColorModeValue,
+  Text,
+  Icon,
+  Flex,
+} from "@chakra-ui/react";
+import { CheckIcon } from "@chakra-ui/icons";
 
 export default function Features({ items = [], heading = "Features" }) {
-  return (
-    <section className="gradient-bg py-16">
-      <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto text-center mb-12">
-          <h2 className="text-3xl font-bold relative inline-block">
-            {heading}
-            <span className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-1/3 h-1 bg-primary rounded-full"></span>
-          </h2>
-        </div>
+  const primaryColor = useColorModeValue("primary.500", "primary.500");
+  const secondaryColor = useColorModeValue("secondary.500", "secondary.500");
+  const accentColor = useColorModeValue("accent.400", "accent.400");
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-          {items.map((it, idx) => (
+  return (
+    <Box
+      as="section"
+      py={20}
+      bg="neutral.900"
+      position="relative"
+      overflow="hidden"
+    >
+      {/* Background elements */}
+      <Box
+        position="absolute"
+        top="5%"
+        left="-10%"
+        width="400px"
+        height="400px"
+        borderRadius="full"
+        bg="secondary.900"
+        filter="blur(100px)"
+        opacity={0.05}
+        zIndex={0}
+      />
+
+      <Box
+        position="absolute"
+        bottom="-5%"
+        right="-5%"
+        width="500px"
+        height="500px"
+        borderRadius="full"
+        bg="primary.900"
+        filter="blur(120px)"
+        opacity={0.05}
+        zIndex={0}
+      />
+
+      <Container maxW="container.xl" px={6} position="relative" zIndex={1}>
+        <Box maxW="3xl" mx="auto" textAlign="center" mb={16}>
+          <Heading
+            as="h2"
+            fontSize={{ base: "3xl", md: "4xl" }}
+            fontWeight="bold"
+            position="relative"
+            display="inline-block"
+            color="white"
+            letterSpacing="-0.02em"
+            _after={{
+              content: '""',
+              position: "absolute",
+              bottom: "-16px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "80px",
+              height: "4px",
+              bgGradient: `linear(to-r, ${primaryColor}, ${secondaryColor})`,
+              borderRadius: "full",
+            }}
+          >
+            {heading}
+          </Heading>
+        </Box>
+
+        <SimpleGrid columns={{ base: 1, sm: 2, md: 3 }} spacing={8}>
+          {items.map((item, idx) => (
             <Card
               key={idx}
-              variant={idx % 3 === 1 ? "elevated" : "default"}
-              className="group transition-all duration-300 hover:translate-y-[-5px]"
+              variant="elevated"
+              role="group"
+              transition="all 0.3s"
+              _hover={{
+                transform: "translateY(-5px)",
+                boxShadow: "0 15px 30px rgba(0,0,0,0.4)",
+                borderColor:
+                  idx % 3 === 0
+                    ? "primary.500"
+                    : idx % 3 === 1
+                    ? "secondary.500"
+                    : "accent.400",
+              }}
+              bg="background.card"
+              borderWidth="1px"
+              borderColor="whiteAlpha.200"
+              borderRadius="xl"
+              overflow="hidden"
+              position="relative"
             >
-              <CardHeader>
-                <CardTitle className="text-xl group-hover:text-primary transition-colors duration-300">
-                  {it.title}
-                </CardTitle>
+              {/* Subtle top accent */}
+              <Box
+                position="absolute"
+                top={0}
+                left={0}
+                right={0}
+                height="3px"
+                bgGradient={
+                  idx % 3 === 0
+                    ? "linear(to-r, primary.400, primary.600)"
+                    : idx % 3 === 1
+                    ? "linear(to-r, secondary.400, secondary.600)"
+                    : "linear(to-r, accent.300, accent.500)"
+                }
+              />
+
+              <CardHeader pb={2}>
+                <Heading
+                  as="h3"
+                  size="md"
+                  color="white"
+                  transition="color 0.3s"
+                  _groupHover={{
+                    color:
+                      idx % 3 === 0
+                        ? "primary.400"
+                        : idx % 3 === 1
+                        ? "secondary.400"
+                        : "accent.300",
+                  }}
+                >
+                  {item.title}
+                </Heading>
               </CardHeader>
-              <CardContent>
-                <p className="text-text-secondary">{it.desc}</p>
-              </CardContent>
+
+              <CardBody pt={0}>
+                <Text color={accentColor}>{item.desc}</Text>
+              </CardBody>
             </Card>
           ))}
-        </div>
-      </div>
-    </section>
+        </SimpleGrid>
+      </Container>
+    </Box>
   );
 }

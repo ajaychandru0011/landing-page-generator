@@ -3,7 +3,6 @@ import LandingRenderer from "../../components/Landing/Factory";
 import Link from "next/link";
 import fs from "fs";
 import path from "path";
-import ThemeToggle from "../../components/Theme/ThemeToggle";
 
 // Generate static params for all landing pages
 export async function generateStaticParams() {
@@ -89,7 +88,6 @@ export default function LandingPage({ params }) {
           <div className="container mx-auto px-6 flex justify-between items-center">
             <h1 className="text-xl font-semibold text-text-primary">{title}</h1>
             <div className="flex items-center gap-6">
-              <ThemeToggle />
               <Link
                 href="/landing"
                 className="text-sm text-text-secondary hover:text-primary transition-colors"

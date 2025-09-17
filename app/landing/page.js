@@ -1,5 +1,4 @@
 import Link from "next/link";
-import ThemeToggle from "../components/Theme/ThemeToggle";
 import fs from "fs";
 import path from "path";
 
@@ -42,7 +41,6 @@ export default function LandingIndexPage() {
     <div className="container mx-auto px-6 py-16">
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold">Available Landing Pages</h1>
-        <ThemeToggle />
       </div>
 
       <div className="mb-6">

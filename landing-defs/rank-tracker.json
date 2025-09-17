@@ -1,0 +1,137 @@
+{
+  "slug": "rank-tracker",
+  "title": "Rank Tracker — ASO & Mobile Marketing Experts",
+  "meta": {
+    "title": "AppBoost — App Store Optimization & Mobile Marketing Agency",
+    "description": "Boost your app's visibility and downloads with our specialized App Store Optimization (ASO) services. Expert mobile marketing agency."
+  },
+  "layout": [
+    "HeroSearch",
+    "Services",
+    "Results",
+    "Testimonials",
+    "Process",
+    "Form",
+    "CTA"
+  ],
+  "components": {
+    "HeroSearch": {
+      "heading": "Boost Your Ranks",
+      "subheading": "Search any app below to see how we can improve its ranking and downloads",
+      "backgroundImage": "/images/digital-marketing-bg.svg",
+      "searchPlaceholder": "Search for any app (e.g., Instagram, Spotify)",
+      "searchApi": "/api/app-search",
+      "cta": { "text": "Free ASO Audit", "href": "#contact" }
+    },
+    "Services": {
+      "heading": "Our ASO Services",
+      "items": [
+        {
+          "title": "Keyword Optimization",
+          "desc": "Research and implement high-converting keywords to increase app visibility"
+        },
+        {
+          "title": "Visual Asset Design",
+          "desc": "Create captivating screenshots and app previews that convert browsers to users"
+        },
+        {
+          "title": "Ratings & Review Management",
+          "desc": "Strategic approach to improve and manage app ratings and user feedback"
+        },
+        {
+          "title": "App Store A/B Testing",
+          "desc": "Data-driven testing of store listings to maximize conversion rates"
+        },
+        {
+          "title": "Competitor Analysis",
+          "desc": "In-depth research on competitors' strategies and market positioning"
+        },
+        {
+          "title": "Global ASO Strategy",
+          "desc": "Localization and optimization for international app markets"
+        }
+      ]
+    },
+    "Results": {
+      "component": "StatsGrid",
+      "heading": "Our Results Speak For Themselves",
+      "stats": [
+        { "value": "250+", "label": "Apps Optimized" },
+        { "value": "87%", "label": "Average Visibility Increase" },
+        { "value": "142%", "label": "Average Download Growth" },
+        { "value": "63%", "label": "Conversion Rate Improvement" }
+      ]
+    },
+    "Testimonials": {
+      "heading": "Client Success Stories",
+      "testimonials": [
+        {
+          "quote": "AppBoost transformed our app's visibility. We saw a 200% increase in downloads within just 3 months of implementing their ASO strategy.",
+          "author": "Sarah Johnson",
+          "role": "Marketing Director",
+          "company": "FitTrack App"
+        },
+        {
+          "quote": "Their keyword optimization and visual asset redesign helped us break into the top 10 in our category. Worth every penny!",
+          "author": "Michael Chen",
+          "role": "Product Manager",
+          "company": "MealPlan Pro"
+        },
+        {
+          "quote": "The team's attention to detail and data-driven approach is outstanding. Our app now ranks for keywords we never thought possible.",
+          "author": "Lisa Rodriguez",
+          "role": "CEO",
+          "company": "KidsLearn Educational App"
+        }
+      ]
+    },
+    "Process": {
+      "heading": "Our ASO Process",
+      "steps": [
+        {
+          "title": "1. App Analysis",
+          "description": "Comprehensive audit of your current app store presence and performance"
+        },
+        {
+          "title": "2. Market Research",
+          "description": "In-depth analysis of competitors and target audience behavior"
+        },
+        {
+          "title": "3. Strategy Development",
+          "description": "Custom ASO strategy tailored to your app's unique goals and market"
+        },
+        {
+          "title": "4. Implementation",
+          "description": "Expert execution of all optimization elements"
+        },
+        {
+          "title": "5. Testing & Iteration",
+          "description": "Continuous testing and refinement for maximum results"
+        },
+        {
+          "title": "6. Performance Tracking",
+          "description": "Detailed analytics and reporting on key performance metrics"
+        }
+      ]
+    },
+    "Form": {
+      "heading": "Get Your Free ASO Audit",
+      "subheading": "Fill out the form below and we'll analyze your app's current ASO performance",
+      "api": "leadForm"
+    },
+    "CTA": {
+      "heading": "Ready to Boost Your App's Performance?",
+      "paragraph": "Join hundreds of successful apps that have transformed their visibility and downloads",
+      "cta": { "text": "Contact Our Team", "href": "#contact" }
+    }
+  },
+  "customComponents": {
+    "Services": "Landing/Features",
+    "Results": "Custom/StatsGrid",
+    "Testimonials": "Custom/Testimonials",
+    "Process": "Custom/ProcessSteps"
+  },
+  "apis": {
+    "leadForm": { "endpoint": "/api/leads" }
+  }
+}

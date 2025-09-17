@@ -1,19 +1,28 @@
 "use client";
 
 import * as React from "react";
+import { FormLabel, Text, forwardRef } from "@chakra-ui/react";
 
-const Label = React.forwardRef(({ className, required, ...props }, ref) => {
+const Label = forwardRef(({ className, required, ...props }, ref) => {
   return (
-    <label
+    <FormLabel
       ref={ref}
-      className={`block text-sm font-medium leading-none text-text-secondary mb-2 peer-disabled:cursor-not-allowed peer-disabled:opacity-70 ${
-        className || ""
-      }`}
+      className={className}
+      fontSize="sm"
+      fontWeight="medium"
+      color="text.secondary"
+      mb={2}
+      opacity={props.disabled ? 0.7 : 1}
+      cursor={props.disabled ? "not-allowed" : "default"}
       {...props}
     >
       {props.children}
-      {required && <span className="ml-1 text-red-500">*</span>}
-    </label>
+      {required && (
+        <Text as="span" color="red.500" ml={1}>
+          *
+        </Text>
+      )}
+    </FormLabel>
   );
 });
 

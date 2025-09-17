@@ -1,40 +1,128 @@
+"use client";
+
 import React from "react";
-import { Card } from "../../components/ui/card";
+import {
+  Box,
+  Container,
+  Heading,
+  SimpleGrid,
+  Text,
+  Card,
+  CardBody,
+  useColorModeValue,
+} from "@chakra-ui/react";
 
 export default function StatsGrid({ heading, stats = [] }) {
-  return (
-    <section className="py-16">
-      <div className="container mx-auto px-6">
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <h2 className="text-3xl font-bold relative inline-block">
-            {heading}
-            <span className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-1/3 h-1 bg-primary rounded-full"></span>
-          </h2>
-        </div>
+  const primaryColor = useColorModeValue("primary.500", "primary.500");
+  const secondaryColor = useColorModeValue("secondary.500", "secondary.500");
+  const textColor = useColorModeValue("accent.400", "accent.400");
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+  return (
+    <Box
+      as="section"
+      py={20}
+      bg="neutral.900"
+      position="relative"
+      overflow="hidden"
+    >
+      {/* Background gradient effects */}
+      <Box
+        position="absolute"
+        top="-20%"
+        left="-5%"
+        width="600px"
+        height="600px"
+        borderRadius="full"
+        bg="secondary.900"
+        filter="blur(120px)"
+        opacity={0.05}
+        zIndex={0}
+      />
+
+      <Box
+        position="absolute"
+        bottom="-10%"
+        right="-5%"
+        width="500px"
+        height="500px"
+        borderRadius="full"
+        bg="primary.900"
+        filter="blur(100px)"
+        opacity={0.05}
+        zIndex={0}
+      />
+
+      <Container maxW="container.xl" px={6} position="relative" zIndex={1}>
+        <Box maxW="3xl" mx="auto" textAlign="center" mb={16}>
+          <Heading
+            as="h2"
+            fontSize={{ base: "3xl", md: "4xl" }}
+            fontWeight="bold"
+            position="relative"
+            display="inline-block"
+            color="white"
+            letterSpacing="-0.02em"
+            _after={{
+              content: '""',
+              position: "absolute",
+              bottom: "-16px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "80px",
+              height: "4px",
+              bgGradient: `linear(to-r, ${primaryColor}, ${secondaryColor})`,
+              borderRadius: "full",
+            }}
+          >
+            {heading}
+          </Heading>
+        </Box>
+
+        <SimpleGrid columns={{ base: 2, md: 4 }} spacing={{ base: 4, md: 6 }}>
           {stats.map((stat, index) => (
             <Card
               key={index}
-              className="text-center p-6 hover:transform hover:scale-105 transition-all duration-300"
+              textAlign="center"
+              p={{ base: 4, md: 6 }}
+              transition="all 0.3s"
+              _hover={{
+                transform: "scale(1.05)",
+                boxShadow: "0 12px 30px rgba(0, 0, 0, 0.3)",
+                borderColor: index % 2 === 0 ? "primary.500" : "secondary.500",
+              }}
+              variant="elevated"
+              bg="background.card"
+              borderWidth="1px"
+              borderColor="accent.400"
+              borderRadius="xl"
             >
-              <div
-                className="text-3xl md:text-4xl font-bold mb-2"
-                style={{
-                  background: `linear-gradient(135deg, rgb(var(--color-primary)) 0%, rgb(var(--color-primary-light)) 100%)`,
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
-              >
-                {stat.value}
-              </div>
-              <div className="text-text-secondary font-medium">
-                {stat.label}
-              </div>
+              <CardBody>
+                <Text
+                  fontSize={{ base: "3xl", md: "4xl", lg: "5xl" }}
+                  fontWeight="bold"
+                  mb={3}
+                  bgGradient={
+                    index % 2 === 0
+                      ? "linear(to-r, primary.400, secondary.400)"
+                      : "linear(to-r, secondary.400, primary.400)"
+                  }
+                  bgClip="text"
+                  letterSpacing="-0.02em"
+                >
+                  {stat.value}
+                </Text>
+                <Text
+                  color={textColor}
+                  fontWeight="medium"
+                  fontSize={{ base: "sm", md: "md" }}
+                >
+                  {stat.label}
+                </Text>
+              </CardBody>
             </Card>
           ))}
-        </div>
-      </div>
-    </section>
+        </SimpleGrid>
+      </Container>
+    </Box>
   );
 }

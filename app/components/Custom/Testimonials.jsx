@@ -1,53 +1,194 @@
+"use client";
+
 import React from "react";
-import { Card } from "../../components/ui/card";
+import {
+  Box,
+  Container,
+  Heading,
+  SimpleGrid,
+  Text,
+  Flex,
+  Card,
+  CardBody,
+  Avatar,
+  Center,
+  Stack,
+  useColorModeValue,
+  Icon,
+} from "@chakra-ui/react";
+import { QuoteIcon } from "@chakra-ui/icons";
 
 export default function Testimonials({ heading, testimonials = [] }) {
-  return (
-    <section className="py-16 gradient-bg">
-      <div className="container mx-auto px-6">
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <h2 className="text-3xl font-bold relative inline-block">
-            {heading}
-            <span className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-1/3 h-1 bg-primary rounded-full"></span>
-          </h2>
-        </div>
+  const primaryColor = useColorModeValue("primary.500", "primary.500");
+  const secondaryColor = useColorModeValue("secondary.500", "secondary.500");
+  const accentColor = useColorModeValue("accent.400", "accent.400");
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+  return (
+    <Box
+      as="section"
+      py={20}
+      bg="neutral.900"
+      position="relative"
+      overflow="hidden"
+    >
+      {/* Background gradient effects */}
+      <Box
+        position="absolute"
+        top="-15%"
+        right="-10%"
+        width="600px"
+        height="600px"
+        borderRadius="full"
+        bg="secondary.900"
+        filter="blur(120px)"
+        opacity={0.05}
+        zIndex={0}
+      />
+
+      <Box
+        position="absolute"
+        bottom="-10%"
+        left="-15%"
+        width="500px"
+        height="500px"
+        borderRadius="full"
+        bg="primary.900"
+        filter="blur(100px)"
+        opacity={0.05}
+        zIndex={0}
+      />
+
+      <Container maxW="container.xl" px={6} position="relative" zIndex={1}>
+        <Box maxW="3xl" mx="auto" textAlign="center" mb={16}>
+          <Heading
+            as="h2"
+            fontSize={{ base: "3xl", md: "4xl" }}
+            fontWeight="bold"
+            position="relative"
+            display="inline-block"
+            color="white"
+            letterSpacing="-0.02em"
+            _after={{
+              content: '""',
+              position: "absolute",
+              bottom: "-16px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "80px",
+              height: "4px",
+              bgGradient: `linear(to-r, ${primaryColor}, ${secondaryColor})`,
+              borderRadius: "full",
+            }}
+          >
+            {heading}
+          </Heading>
+        </Box>
+
+        <SimpleGrid columns={{ base: 1, md: 3 }} spacing={8}>
           {testimonials.map((testimonial, index) => (
             <Card
               key={index}
               variant="elevated"
-              className="relative p-6 hover:shadow-lg transition-shadow"
+              bg="background.card"
+              borderWidth="1px"
+              borderColor="accent.400"
+              borderRadius="xl"
+              overflow="hidden"
+              position="relative"
+              transition="all 0.3s"
+              _hover={{
+                transform: "translateY(-8px)",
+                boxShadow: "0 15px 35px rgba(0, 0, 0, 0.35)",
+                borderColor:
+                  index % 3 === 0
+                    ? "primary.500"
+                    : index % 3 === 1
+                    ? "secondary.500"
+                    : "accent.400",
+              }}
             >
+              {/* Subtle top accent */}
+              <Box
+                position="absolute"
+                top={0}
+                left={0}
+                right={0}
+                height="3px"
+                bgGradient={
+                  index % 3 === 0
+                    ? "linear(to-r, primary.400, primary.600)"
+                    : index % 3 === 1
+                    ? "linear(to-r, secondary.400, secondary.600)"
+                    : "linear(to-r, accent.300, accent.500)"
+                }
+              />
+
               {/* Quotation mark */}
-              <div className="absolute -top-4 -left-2 text-6xl text-primary/10 font-serif">
-                &ldquo;
-              </div>
+              <Box
+                position="absolute"
+                top={6}
+                left={6}
+                color={
+                  index % 3 === 0
+                    ? "primary.900"
+                    : index % 3 === 1
+                    ? "secondary.900"
+                    : "accent.500"
+                }
+                opacity={0.2}
+              >
+                {/* <Icon as={QuoteIcon} boxSize={8} /> */}
+              </Box>
 
-              <div className="relative z-10">
-                <p className="text-text-primary italic mb-6">
-                  {testimonial.quote}
-                </p>
+              <CardBody p={8} pt={12}>
+                <Text
+                  color="white"
+                  fontStyle="italic"
+                  mb={8}
+                  fontSize="md"
+                  lineHeight="tall"
+                >
+                  "{testimonial.quote}"
+                </Text>
 
-                <div className="flex items-center">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-semibold">
+                <Flex
+                  align="center"
+                  borderTop="1px solid"
+                  borderColor="whiteAlpha.200"
+                  pt={4}
+                  mt={2}
+                >
+                  <Center
+                    w="44px"
+                    h="44px"
+                    borderRadius="full"
+                    bg={
+                      index % 3 === 0
+                        ? "primary.700"
+                        : index % 3 === 1
+                        ? "secondary.700"
+                        : "neutral.700"
+                    }
+                    color="white"
+                    fontWeight="bold"
+                  >
                     {testimonial.author.charAt(0)}
-                  </div>
+                  </Center>
 
-                  <div className="ml-4">
-                    <p className="font-semibold text-text-primary">
+                  <Stack ml={4} spacing={0}>
+                    <Text fontWeight="semibold" color="white">
                       {testimonial.author}
-                    </p>
-                    <p className="text-sm text-text-secondary">
+                    </Text>
+                    <Text fontSize="sm" color={accentColor}>
                       {testimonial.role}, {testimonial.company}
-                    </p>
-                  </div>
-                </div>
-              </div>
+                    </Text>
+                  </Stack>
+                </Flex>
+              </CardBody>
             </Card>
           ))}
-        </div>
-      </div>
-    </section>
+        </SimpleGrid>
+      </Container>
+    </Box>
   );
 }

@@ -1,10 +1,29 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Card, CardContent } from "../ui/card";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
-import { Label } from "../ui/label";
+import {
+  Box,
+  Container,
+  Heading,
+  Text,
+  Button,
+  Input,
+  FormControl,
+  FormLabel,
+  Card,
+  CardBody,
+  Flex,
+  VStack,
+  Image,
+  Spinner,
+  useColorModeValue,
+  InputGroup,
+  InputRightElement,
+  List,
+  ListItem,
+  Icon,
+} from "@chakra-ui/react";
+import { SearchIcon } from "@chakra-ui/icons";
 
 /**
  * Hero component with search bar for app search functionality
@@ -24,17 +43,53 @@ export default function HeroSearch({
   const [searchResults, setSearchResults] = useState([]);
   const [showResults, setShowResults] = useState(false);
 
+  // Create a dark background with accents if no image
   const bgStyle = backgroundImage
     ? { backgroundImage: `url(${backgroundImage})` }
     : {
-        background: `linear-gradient(135deg, rgb(var(--color-primary-light)/0.1) 0%, rgb(var(--color-primary)/0.2) 100%)`,
+        bg: "neutral.900",
+        position: "relative",
+        _after: {
+          content: '""',
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          bgGradient:
+            "radial(circle at top right, secondary.900, transparent 50%)",
+          opacity: 0.4,
+        },
+        _before: {
+          content: '""',
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          bgGradient:
+            "radial(circle at bottom left, primary.900, transparent 60%)",
+          opacity: 0.3,
+        },
       };
 
+  // Create a dark overlay for background images
   const overlayStyle = backgroundImage
     ? {
-        backgroundImage: `linear-gradient(to right, rgba(var(--color-primary)/0.9), rgba(var(--color-primary)/0.1))`,
+        bgGradient: "linear(to-r, neutral.900/0.9, neutral.900/0.7)",
+        backdropFilter: "blur(2px)",
       }
     : null;
+
+  const resultsBg = useColorModeValue("background.card", "background.card");
+  const resultsBorderColor = useColorModeValue(
+    "whiteAlpha.200",
+    "whiteAlpha.200"
+  );
+  const resultsHoverBg = useColorModeValue(
+    "background.darker",
+    "background.darker"
+  );
 
   // Handle search submission
   const handleSearch = async (e) => {
@@ -81,100 +136,271 @@ export default function HeroSearch({
   }, []);
 
   return (
-    <section className="w-full">
-      <div
-        className="relative w-full h-[520px] bg-cover bg-center flex items-center overflow-hidden"
-        style={bgStyle}
+    <Box as="section" w="full" position="relative" overflow="hidden">
+      {/* Animated background shapes */}
+      <Box
+        position="absolute"
+        top="-10%"
+        right="-5%"
+        width="500px"
+        height="500px"
+        borderRadius="full"
+        bg="secondary.800"
+        filter="blur(100px)"
+        opacity={0.15}
+        zIndex={0}
+      />
+
+      <Box
+        position="absolute"
+        bottom="-15%"
+        left="-10%"
+        width="600px"
+        height="600px"
+        borderRadius="full"
+        bg="primary.800"
+        filter="blur(130px)"
+        opacity={0.1}
+        zIndex={0}
+      />
+
+      <Box
+        position="relative"
+        w="full"
+        h={{ base: "600px", md: "650px" }}
+        bgSize="cover"
+        bgPosition="center"
+        display="flex"
+        alignItems="center"
+        overflow="hidden"
+        {...bgStyle}
       >
         {backgroundImage && (
-          <div
-            className="absolute inset-0 opacity-80"
-            style={overlayStyle}
-          ></div>
+          <Box position="absolute" inset={0} opacity={0.8} {...overlayStyle} />
         )}
 
-        <div className="container mx-auto px-6 relative z-10">
-          <Card variant="elevated" className="max-w-3xl backdrop-blur-sm">
-            <CardContent className="p-8">
-              <h1 className="landing-heading">{heading}</h1>
-              {subheading && <p className="landing-subheading">{subheading}</p>}
+        <Container maxW="container.xl" px={6} position="relative" zIndex={10}>
+          <Card
+            variant="gradient"
+            maxW="3xl"
+            mx="auto"
+            borderWidth="1px"
+            borderColor="accent.400"
+            backdropFilter="blur(16px)"
+            boxShadow="0 20px 60px rgba(0, 0, 0, 0.5)"
+            overflow="hidden"
+            position="relative"
+            _before={{
+              content: '""',
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              height: "3px",
+              bgGradient:
+                "linear(to-r, primary.500, secondary.500, accent.400)",
+            }}
+          >
+            <CardBody p={{ base: 6, md: 10 }}>
+              <Heading
+                as="h1"
+                fontSize={{ base: "3xl", md: "5xl", lg: "6xl" }}
+                fontWeight="bold"
+                lineHeight="1.1"
+                mb={6}
+                bgGradient="linear(to-r, white, accent.200)"
+                bgClip="text"
+                letterSpacing="-0.02em"
+              >
+                {heading}
+              </Heading>
+
+              {subheading && (
+                <Text
+                  fontSize={{ base: "lg", md: "xl" }}
+                  opacity={0.8}
+                  mb={8}
+                  color="accent.400"
+                  maxW="2xl"
+                >
+                  {subheading}
+                </Text>
+              )}
 
               {/* Search Form */}
-              <div className="mt-8 relative search-container">
-                <form onSubmit={handleSearch} className="flex gap-2">
-                  <div className="flex-1">
-                    <Label htmlFor="app-search" className="sr-only">
-                      Search for apps
-                    </Label>
-                    <Input
-                      id="app-search"
-                      type="text"
-                      placeholder={searchPlaceholder}
-                      value={query}
-                      onChange={(e) => setQuery(e.target.value)}
-                      className="w-full"
-                    />
-                  </div>
-                  <Button type="submit" disabled={isSearching}>
-                    {isSearching ? "Searching..." : "Search"}
-                  </Button>
+              <Box mt={8} position="relative" className="search-container">
+                <form onSubmit={handleSearch}>
+                  <Flex gap={2} flexDir={{ base: "column", sm: "row" }}>
+                    <Box flex={1}>
+                      <FormControl>
+                        <FormLabel htmlFor="app-search" srOnly>
+                          Search for apps
+                        </FormLabel>
+                        <InputGroup size="lg">
+                          <Input
+                            id="app-search"
+                            type="text"
+                            placeholder={searchPlaceholder}
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            w="full"
+                            bg="whiteAlpha.100"
+                            border="1px solid"
+                            borderColor="accent.400"
+                            color="white"
+                            _hover={{ borderColor: "primary.500" }}
+                            _focus={{
+                              borderColor: "primary.500",
+                              boxShadow:
+                                "0 0 0 1px var(--chakra-colors-primary-500)",
+                            }}
+                            _placeholder={{ color: "accent.400" }}
+                            fontSize="md"
+                            pl={4}
+                            h="56px"
+                          />
+                          <InputRightElement
+                            h="56px"
+                            w="56px"
+                            pointerEvents="none"
+                          >
+                            <Icon
+                              as={SearchIcon}
+                              color="accent.400"
+                              boxSize="20px"
+                            />
+                          </InputRightElement>
+                        </InputGroup>
+                      </FormControl>
+                    </Box>
+                    <Button
+                      type="submit"
+                      isLoading={isSearching}
+                      loadingText="Searching..."
+                      colorScheme="secondary"
+                      size="lg"
+                      px={8}
+                      height="56px"
+                      fontSize="md"
+                    >
+                      Search
+                    </Button>
+                  </Flex>
                 </form>
 
                 {/* Search Results Dropdown */}
                 {showResults && (
-                  <div className="absolute left-0 right-0 top-full mt-1 bg-surface-1 border border-surface-3 rounded-md shadow-medium max-h-60 overflow-y-auto z-20 search-results">
+                  <Box
+                    position="absolute"
+                    left={0}
+                    right={0}
+                    top="100%"
+                    mt={2}
+                    bg={resultsBg}
+                    borderWidth={1}
+                    borderColor={resultsBorderColor}
+                    borderRadius="md"
+                    boxShadow="0 4px 20px rgba(0, 0, 0, 0.4)"
+                    maxH="240px"
+                    overflowY="auto"
+                    zIndex={20}
+                    className="search-results"
+                    backdropFilter="blur(16px)"
+                  >
                     {isSearching ? (
-                      <div className="p-4 text-center text-text-secondary">
-                        Searching...
-                      </div>
+                      <Flex justify="center" align="center" p={4}>
+                        <Spinner size="sm" mr={2} color="primary.300" />
+                        <Text color="whiteAlpha.700">Searching...</Text>
+                      </Flex>
                     ) : searchResults.length > 0 ? (
-                      <div>
+                      <List spacing={0}>
                         {searchResults.map((app, index) => (
-                          <div
+                          <ListItem
                             key={app.id || index}
-                            className="p-3 border-b border-surface-3 last:border-0 hover:bg-surface-2 flex items-center gap-3 cursor-pointer"
+                            p={3}
+                            borderBottomWidth={
+                              index < searchResults.length - 1 ? 1 : 0
+                            }
+                            borderColor={resultsBorderColor}
+                            _hover={{ bg: resultsHoverBg }}
+                            cursor="pointer"
                             onClick={() => window.open(app.url, "_blank")}
+                            transition="all 0.2s"
                           >
-                            {app.icon && (
-                              <img
-                                src={app.icon}
-                                alt={app.name}
-                                className="w-10 h-10 rounded-lg"
-                              />
-                            )}
-                            <div>
-                              <h3 className="font-medium text-text-primary">
-                                {app.name}
-                              </h3>
-                              <p className="text-sm text-text-secondary truncate">
-                                {app.developer}
-                              </p>
-                            </div>
-                          </div>
+                            <Flex align="center" gap={3}>
+                              {app.icon && (
+                                <Image
+                                  src={app.icon}
+                                  alt={app.name}
+                                  boxSize="40px"
+                                  borderRadius="lg"
+                                  objectFit="cover"
+                                />
+                              )}
+                              <Box>
+                                <Text fontWeight="medium" color="white">
+                                  {app.name}
+                                </Text>
+                                <Text
+                                  fontSize="sm"
+                                  color="accent.400"
+                                  noOfLines={1}
+                                >
+                                  {app.developer}
+                                </Text>
+                              </Box>
+                            </Flex>
+                          </ListItem>
                         ))}
-                      </div>
+                      </List>
                     ) : (
-                      <div className="p-4 text-center text-text-secondary">
+                      <Box p={4} textAlign="center" color="accent.400">
                         {query.trim() ? "No results found" : "Type to search"}
-                      </div>
+                      </Box>
                     )}
-                  </div>
+                  </Box>
                 )}
-              </div>
+              </Box>
 
               {cta?.text && (
-                <div className="mt-8">
-                  <Button size="lg" variant="secondary" asChild>
-                    <a href={cta.href || "#"}>{cta.text}</a>
+                <Box mt={10}>
+                  <Button
+                    as="a"
+                    href={cta.href || "#"}
+                    size="lg"
+                    colorScheme="primary"
+                    height="56px"
+                    px={10}
+                    fontSize="md"
+                    fontWeight="bold"
+                    boxShadow="0 4px 20px rgba(52, 168, 127, 0.3)"
+                    _hover={{
+                      transform: "translateY(-2px)",
+                      boxShadow: "0 6px 30px rgba(52, 168, 127, 0.5)",
+                    }}
+                    _active={{
+                      transform: "translateY(0)",
+                    }}
+                  >
+                    {cta.text}
                   </Button>
-                </div>
+                </Box>
               )}
-            </CardContent>
+            </CardBody>
           </Card>
-        </div>
+        </Container>
 
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-surface-1 to-transparent"></div>
-      </div>
-    </section>
+        {/* Glowing gradient from bottom */}
+        <Box
+          position="absolute"
+          bottom={0}
+          left={0}
+          right={0}
+          h="150px"
+          bgGradient="linear(to-t, neutral.900, transparent)"
+          zIndex={5}
+        />
+      </Box>
+    </Box>
   );
 }

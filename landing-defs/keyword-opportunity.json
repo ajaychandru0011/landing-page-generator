@@ -9,8 +9,13 @@
     "HeroSearch",
     "Services",
     "Results",
+    "CaseStudies",
     "Testimonials",
     "Process",
+    "FAQ",
+    "Pricing",
+    "Resources",
+    "Partners",
     "Form",
     "CTA"
   ],
@@ -60,6 +65,23 @@
         { "value": "87%", "label": "Average Visibility Increase" },
         { "value": "142%", "label": "Average Download Growth" },
         { "value": "63%", "label": "Conversion Rate Improvement" }
+      ]
+    },
+    "CaseStudies": {
+      "heading": "Case Studies",
+      "cases": [
+        {
+          "title": "Fitness App Growth",
+          "summary": "How we grew downloads by 300% for a leading fitness brand",
+          "image": "/images/case-fitness.jpg",
+          "link": "/case-studies/fitness-app"
+        },
+        {
+          "title": "Education App Success",
+          "summary": "Improved visibility in 10+ countries for an edtech startup",
+          "image": "/images/case-education.jpg",
+          "link": "/case-studies/education-app"
+        }
       ]
     },
     "Testimonials": {
@@ -114,6 +136,81 @@
         }
       ]
     },
+    "FAQ": {
+      "heading": "Frequently Asked Questions",
+      "items": [
+        {
+          "q": "How long does ASO take to show results?",
+          "a": "Most clients see noticeable improvements within 6–8 weeks, depending on competition and market."
+        },
+        {
+          "q": "Do you also manage paid app campaigns?",
+          "a": "Yes, we offer both organic ASO and paid campaign management for holistic growth."
+        },
+        {
+          "q": "Can you optimize for both iOS and Android?",
+          "a": "Absolutely — we specialize in both App Store and Google Play optimization."
+        }
+      ]
+    },
+    "Pricing": {
+      "heading": "Flexible Pricing Plans",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "$499/month",
+          "features": [
+            "Keyword Research",
+            "Basic Optimization",
+            "Monthly Reporting"
+          ]
+        },
+        {
+          "name": "Growth",
+          "price": "$999/month",
+          "features": [
+            "Everything in Starter",
+            "Competitor Analysis",
+            "A/B Testing",
+            "Review Management"
+          ]
+        },
+        {
+          "name": "Enterprise",
+          "price": "Custom",
+          "features": [
+            "Dedicated Account Manager",
+            "Full Global ASO",
+            "Custom Reporting & Strategy"
+          ]
+        }
+      ]
+    },
+    "Resources": {
+      "heading": "Learn More About ASO",
+      "articles": [
+        {
+          "title": "Top 10 ASO Mistakes to Avoid",
+          "link": "/blog/aso-mistakes"
+        },
+        {
+          "title": "How to Boost App Downloads in 2025",
+          "link": "/blog/app-downloads-2025"
+        },
+        {
+          "title": "App Store vs Play Store Optimization",
+          "link": "/blog/appstore-vs-playstore"
+        }
+      ]
+    },
+    "Partners": {
+      "heading": "Trusted By",
+      "logos": [
+        { "src": "/images/partner-1.png", "alt": "Partner 1" },
+        { "src": "/images/partner-2.png", "alt": "Partner 2" },
+        { "src": "/images/partner-3.png", "alt": "Partner 3" }
+      ]
+    },
     "Form": {
       "heading": "Get Your Free ASO Audit",
       "subheading": "Fill out the form below and we'll analyze your app's current ASO performance",
@@ -129,7 +226,12 @@
     "Services": "Landing/Features",
     "Results": "Custom/StatsGrid",
     "Testimonials": "Custom/Testimonials",
-    "Process": "Custom/ProcessSteps"
+    "Process": "Custom/ProcessSteps",
+    "CaseStudies": "Custom/CaseStudies",
+    "FAQ": "Custom/FAQ",
+    "Pricing": "Custom/Pricing",
+    "Resources": "Custom/ResourceList",
+    "Partners": "Custom/Partners"
   },
   "apis": {
     "leadForm": { "endpoint": "/api/leads" }

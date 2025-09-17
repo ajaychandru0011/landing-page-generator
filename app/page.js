@@ -1,5 +1,4 @@
 import Link from "next/link";
-import ThemeToggle from "./components/Theme/ThemeToggle";
 
 export default function Home() {
   return (
@@ -14,7 +13,6 @@ export default function Home() {
             landing-defs directory.
           </p>
         </div>
-        <ThemeToggle />
       </div>
 
       <div className="p-6 border rounded-lg mb-8">

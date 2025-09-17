@@ -1,37 +1,57 @@
 "use client";
 
 import * as React from "react";
+import {
+  Box,
+  Card as ChakraCard,
+  CardHeader as ChakraCardHeader,
+  CardBody,
+  Heading,
+  forwardRef,
+  useStyleConfig,
+} from "@chakra-ui/react";
 
-const Card = React.forwardRef(
-  ({ className, variant = "default", ...props }, ref) => {
-    const variants = {
-      default: "section-card bg-surface-1",
-      elevated: "section-card bg-surface-1 shadow-medium",
-      gradient: "section-card gradient-bg",
-      transparent: "border-0 shadow-none bg-transparent",
-    };
+const Card = forwardRef(({ className, variant = "default", ...props }, ref) => {
+  // Map our variants to Chakra UI styles
+  const variantMapping = {
+    default: { variant: "outline", bg: "surface.1" },
+    elevated: { variant: "elevated", bg: "surface.1" },
+    gradient: {
+      variant: "outline",
+      bgGradient: "linear(to-r, primary.500, primary.300)",
+    },
+    transparent: { variant: "unstyled", bg: "transparent" },
+  };
 
-    return (
-      <div
-        ref={ref}
-        className={`rounded-lg border border-surface-3 text-text-primary transition-all duration-200 ${
-          variants[variant]
-        } ${className || ""}`}
-        {...props}
-      />
-    );
-  }
-);
+  const chakraVariant = variantMapping[variant]?.variant || "outline";
+  const bg = variantMapping[variant]?.bg;
+  const bgGradient = variantMapping[variant]?.bgGradient;
+
+  return (
+    <ChakraCard
+      ref={ref}
+      variant={chakraVariant}
+      bg={bg}
+      bgGradient={bgGradient}
+      borderColor="surface.3"
+      color="text.primary"
+      className={className}
+      transition="all 0.2s"
+      {...props}
+    />
+  );
+});
 
 Card.displayName = "Card";
 
-const CardHeader = React.forwardRef(({ className, ...props }, ref) => {
+const CardHeader = forwardRef(({ className, ...props }, ref) => {
   return (
-    <div
+    <ChakraCardHeader
       ref={ref}
-      className={`flex flex-col space-y-1.5 p-6 border-b border-surface-3 ${
-        className || ""
-      }`}
+      className={className}
+      borderBottomWidth="1px"
+      borderColor="surface.3"
+      pb={4}
       {...props}
     />
   );
@@ -39,13 +59,16 @@ const CardHeader = React.forwardRef(({ className, ...props }, ref) => {
 
 CardHeader.displayName = "CardHeader";
 
-const CardTitle = React.forwardRef(({ className, ...props }, ref) => {
+const CardTitle = forwardRef(({ className, ...props }, ref) => {
   return (
-    <h3
+    <Heading
       ref={ref}
-      className={`text-xl font-semibold leading-none tracking-tight text-text-primary ${
-        className || ""
-      }`}
+      size="md"
+      as="h3"
+      fontWeight="semibold"
+      letterSpacing="tight"
+      color="text.primary"
+      className={className}
       {...props}
     />
   );
@@ -53,8 +76,8 @@ const CardTitle = React.forwardRef(({ className, ...props }, ref) => {
 
 CardTitle.displayName = "CardTitle";
 
-const CardContent = React.forwardRef(({ className, ...props }, ref) => {
-  return <div ref={ref} className={`p-6 pt-0 ${className || ""}`} {...props} />;
+const CardContent = forwardRef(({ className, ...props }, ref) => {
+  return <CardBody ref={ref} pt={0} className={className} {...props} />;
 });
 
 CardContent.displayName = "CardContent";

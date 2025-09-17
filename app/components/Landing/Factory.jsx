@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { Box, Center, Alert, AlertIcon, AlertTitle } from "@chakra-ui/react";
 import Hero from "./Hero";
 import HeroSearch from "./HeroSearch";
 import Features from "./Features";
@@ -33,16 +36,24 @@ export default function LandingRenderer({
         // Use dynamic import for custom components
         Comp = dynamic(() => import(`@/app/components/${componentPath}`), {
           loading: () => (
-            <div className="p-4 text-center">Loading component...</div>
+            <Center p={4} textAlign="center">
+              Loading component...
+            </Center>
           ),
           ssr: true,
         });
       } catch (error) {
         console.error(`Failed to load custom component: ${name}`, error);
         return (
-          <div key={name + i} className="p-4 bg-red-50 text-red-500 rounded-md">
-            Error loading component: {name}
-          </div>
+          <Alert
+            key={name + i}
+            status="error"
+            variant="subtle"
+            borderRadius="md"
+          >
+            <AlertIcon />
+            <AlertTitle>Error loading component: {name}</AlertTitle>
+          </Alert>
         );
       }
     }
@@ -51,12 +62,17 @@ export default function LandingRenderer({
     if (!Comp) {
       if (process.env.NODE_ENV === "development") {
         return (
-          <div
+          <Alert
             key={name + i}
-            className="p-4 bg-yellow-50 text-yellow-700 rounded-md border border-yellow-200"
+            status="warning"
+            variant="subtle"
+            borderRadius="md"
+            borderWidth="1px"
+            borderColor="yellow.200"
           >
-            Component not found: {name}
-          </div>
+            <AlertIcon />
+            <AlertTitle>Component not found: {name}</AlertTitle>
+          </Alert>
         );
       }
       return null;
