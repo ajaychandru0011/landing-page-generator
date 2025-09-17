@@ -1,115 +1,105 @@
-# Multi-Landing Site Generator
+# Landing Page Generator
 
-A powerful Next.js application that generates multiple landing pages from JSON definition files. Create beautiful, customizable landing pages without writing code.
+A powerful tool for business teams to create and manage professional landing pages without coding.
 
-## Features
+## Documentation for Business Teams
 
-- **JSON-Driven:** Create landing pages by simply defining JSON files
-- **Component Library:** Pre-built components for common landing page sections
-- **Dynamic Routing:** Each landing page gets its own URL based on the slug
-- **Form Handling:** Built-in API for handling lead forms
-- **Responsive Design:** All pages look great on any device
-- **SEO Optimized:** Automatic metadata generation from JSON definitions
+If you're part of the business team and need to create or edit landing pages, check out these guides:
+
+1. [**Landing Page Generator Guide**](./docs/LANDING_PAGE_GUIDE.md) - Comprehensive explanation of how to use the system
+2. [**Quick Reference Guide**](./docs/QUICK_REFERENCE.md) - Short, handy reference for common tasks
+3. [**Template Guide**](./docs/TEMPLATE_GUIDE.md) - Templates and examples to get you started quickly
 
 ## Getting Started
 
-First, run the development server:
+The easiest way to create a new landing page:
 
-```bash
-npm run dev
-# or
-yarn dev
-```
+1. Navigate to the `landing-defs/` directory
+2. Copy one of the existing JSON files (e.g., `keyword-opportunity.json`)
+3. Rename it to something descriptive for your new page
+4. Edit the content to match your needs
+5. Save and view your page at `/landing/your-slug` (where "your-slug" is the slug you defined in the JSON)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the home page.
+## Available Components
 
-## Creating Landing Pages
+This system includes a variety of pre-built components you can use in your landing pages:
 
-Landing pages are defined by JSON files in the `landing-defs/` directory. Each JSON file represents one landing page.
+- **Hero sections** - With or without search functionality
+- **Feature grids** - Showcase your services or features
+- **Testimonials** - Display client reviews and success stories
+- **Statistics** - Highlight key metrics and results
+- **Process steps** - Explain your workflow or methodology
+- **Forms** - Capture leads and inquiries
+- **Call-to-action sections** - Drive conversions
+- And many more!
 
-### JSON Structure
+## Viewing Your Landing Pages
 
-```json
-{
-  "slug": "unique-page-slug",
-  "title": "Landing Page Title",
-  "meta": {
-    "title": "SEO Title",
-    "description": "SEO Description"
-  },
-  "layout": ["Hero", "Features", "Form", "CTA"],
-  "components": {
-    "Hero": {
-      "heading": "Main Headline",
-      "subheading": "Supporting text",
-      "backgroundImage": "/images/my-image.jpg",
-      "cta": { "text": "Button Text", "href": "/action-url" }
-    },
-    "Features": {
-      "heading": "Features Heading",
-      "items": [
-        { "title": "Feature 1", "desc": "Description 1" },
-        { "title": "Feature 2", "desc": "Description 2" }
-      ]
-    },
-    "Form": {
-      "api": "leadForm"
-    },
-    "CTA": {
-      "heading": "Call to action heading",
-      "paragraph": "Supporting text",
-      "cta": { "text": "Button Text", "href": "/action-url" }
-    }
-  },
-  "apis": {
-    "leadForm": { "endpoint": "/api/leads" }
-  }
-}
-```
+All landing pages can be accessed at:
 
-### Available Components
+- View a specific page: `/landing/your-page-slug`
+- View a list of all available landing pages: `/landing`
 
-1. **Hero** - Main banner with heading and CTA
+## Need Help?
 
-   - `heading` - Main headline
-   - `subheading` - Supporting text
-   - `backgroundImage` - URL to background image
-   - `cta` - Button configuration
+If you encounter any issues or need assistance:
 
-2. **Features** - Grid of feature items
+1. Review the documentation in the `docs/` folder
+2. Check the examples in `landing-defs/` directory
+3. Contact the technical team for support
 
-   - `heading` - Section heading
-   - `items` - Array of feature objects with title and desc
+---
 
-3. **Form** - Lead capture form
+## For Developers
 
-   - `api` - API endpoint configuration
+### Technical Overview
 
-4. **CTA** - Call to action section
-   - `heading` - CTA heading
-   - `paragraph` - Supporting text
-   - `cta` - Button configuration
+This landing page generator is built with:
 
-## Extending the System
+- Next.js (App Router)
+- JSON-based configuration
+- Dynamic component rendering
+- Chakra UI for styling
+- Server and client components architecture
+
+### Project Structure
+
+- `app/` - Next.js application code
+  - `components/` - React components used to build landing pages
+  - `landing/` - Routes for landing pages
+  - `api/` - API endpoints for forms and search
+- `landing-defs/` - JSON definitions for landing pages
+- `docs/` - Documentation files
+- `public/` - Static assets (images, etc.)
 
 ### Adding New Components
 
-1. Create a new component in `app/components/Landing/`
-2. Add it to the `COMPONENT_MAP` in `Factory.jsx`
-3. Use it in your JSON layout
+To create a new component type:
 
-### Customizing Styles
+1. Add your component to `app/components/Custom/` or `app/components/Landing/`
+2. Reference it in landing page definitions via the `customComponents` mapping
+3. Update documentation as needed
 
-All components use shadcn/ui primitives and Tailwind CSS for styling.
-
-## Deployment
-
-Deploy to Vercel or your preferred hosting platform for static sites.
+### Local Development
 
 ```bash
-npm run build
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
 ```
 
-## License
+Visit `http://localhost:3000` to view the site locally.
 
-MIT
+### Deployment
+
+This is a standard Next.js project and can be deployed on Vercel, Netlify, or any other Next.js-compatible hosting platform.
+
+```bash
+# Build for production
+npm run build
+
+# Start production server
+npm start
+```
