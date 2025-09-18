@@ -9,10 +9,20 @@ If you're part of the business team and need to create or edit landing pages, ch
 1. [**Landing Page Generator Guide**](./docs/LANDING_PAGE_GUIDE.md) - Comprehensive explanation of how to use the system
 2. [**Quick Reference Guide**](./docs/QUICK_REFERENCE.md) - Short, handy reference for common tasks
 3. [**Template Guide**](./docs/TEMPLATE_GUIDE.md) - Templates and examples to get you started quickly
+4. [**Live Preview Guide**](./docs/LIVE_PREVIEW_GUIDE.md) - How to use the live preview tool to see changes in real-time
+
+## Live Preview Tool
+
+The easiest way to create and edit landing pages:
+
+1. Go to the [Live Preview Tool](/preview) in your browser
+2. Edit the JSON on the left side
+3. See your changes instantly on the right side
+4. Copy the final JSON to create your landing page
 
 ## Getting Started
 
-The easiest way to create a new landing page:
+To create a new landing page:
 
 1. Navigate to the `landing-defs/` directory
 2. Copy one of the existing JSON files (e.g., `keyword-opportunity.json`)
@@ -45,7 +55,7 @@ All landing pages can be accessed at:
 If you encounter any issues or need assistance:
 
 1. Review the documentation in the `docs/` folder
-2. Check the examples in `landing-defs/` directory
+2. Try using the Live Preview tool to troubleshoot
 3. Contact the technical team for support
 
 ---
@@ -67,6 +77,7 @@ This landing page generator is built with:
 - `app/` - Next.js application code
   - `components/` - React components used to build landing pages
   - `landing/` - Routes for landing pages
+  - `preview/` - Live preview tool
   - `api/` - API endpoints for forms and search
 - `landing-defs/` - JSON definitions for landing pages
 - `docs/` - Documentation files
