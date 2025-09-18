@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // For Cloudflare Pages, we need to use static export
-  output: "export",
+  output: "standalone",
   // Disable image optimization since it's not supported in static export
   images: {
     unoptimized: true,
