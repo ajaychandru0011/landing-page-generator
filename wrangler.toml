@@ -1,0 +1,11 @@
+name = "landing-page-generator"
+compatibility_date = "2025-03-25"
+compatibility_flags = ["nodejs_compat"]
+
+main = ".open-next/worker.js"
+
+[site]
+bucket = ".open-next/assets"
+
+[build]
+command = "npm run build"

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": ["/api/*"],
+  "routes": [
+    {
+      "src": "^/api/(.*)$",
+      "dest": "https://toolstaging.maakeetoo.com/api/$1"
+    }
+  ]
+}
