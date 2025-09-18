@@ -23,14 +23,23 @@ The Live Preview tool includes several helpful features:
 #### Template Selection
 
 Use the dropdown menu to select from pre-built templates:
-
 - **Minimal Template**: A simple landing page with Hero, Features, and CTA sections
 
 #### Formatting Tools
 
 - **Format Button**: Automatically formats your JSON with proper indentation and spacing
 - **Copy Button**: Copies the entire JSON to your clipboard so you can paste it into your file
-- **Load URL Button**: Load JSON directly from a URL (useful for seeing existing pages)
+- **Load URL Button**: Load JSON directly from a URL (not available in static export mode)
+
+### Static Export Mode Limitations
+
+If the site is deployed as a static export, some features will be limited:
+
+- **Load from URL**: This feature is disabled in static export mode
+- **API Functionality**: Form submissions and search features won't work in the preview
+- **Dynamic Content**: Any features that require server-side processing won't be available
+
+You'll see a warning banner at the top of the page if you're in static export mode.
 
 ### Working with the Preview
 
@@ -99,7 +108,6 @@ To rearrange sections on your page:
 ### JSON Syntax Errors
 
 If you see an error message, check for:
-
 - Missing quotes around keys and string values
 - Missing or extra commas
 - Unmatched brackets or braces
@@ -107,7 +115,6 @@ If you see an error message, check for:
 ### Component Not Displaying
 
 If a component isn't showing in the preview:
-
 1. Check that it's included in the `layout` array
 2. Verify it has a corresponding entry in the `components` object
 3. For custom components, ensure it's properly mapped in `customComponents`
@@ -115,7 +122,6 @@ If a component isn't showing in the preview:
 ### Preview Not Updating
 
 If the preview isn't updating:
-
 1. Check for JSON errors in the error message area
 2. Make sure you've included all required fields for your components
 3. Try clicking the "Format" button to validate your JSON

@@ -3,10 +3,36 @@ import LandingRenderer from "../../components/Landing/Factory";
 import Link from "next/link";
 import fs from "fs";
 import path from "path";
+import { API_BASE_URL } from "../../utils/api-config";
 
 // Generate static params for all landing pages
 export async function generateStaticParams() {
-  return [{ slug: "wedding-venue-mumbai" }, { slug: "aso-agency" }];
+  // Get all landing definition files
+  const landingDefsDir = path.join(process.cwd(), "landing-defs");
+  const params = [];
+
+  if (fs.existsSync(landingDefsDir)) {
+    const files = fs
+      .readdirSync(landingDefsDir)
+      .filter((file) => file.endsWith(".json"));
+
+    // Add all available slugs
+    files.forEach((file) => {
+      try {
+        const filePath = path.join(landingDefsDir, file);
+        const fileContents = fs.readFileSync(filePath, "utf8");
+        const landingDef = JSON.parse(fileContents);
+
+        if (landingDef.slug) {
+          params.push({ slug: landingDef.slug });
+        }
+      } catch (error) {
+        console.error(`Error parsing ${file}:`, error);
+      }
+    });
+  }
+
+  return params;
 }
 
 export async function generateMetadata({ params }) {
@@ -82,6 +108,21 @@ export default function LandingPage({ params }) {
 
     const { layout, components, apis, customComponents, title } = landingDef;
 
+    // Update API endpoints to use the external API for static export
+    const updatedApis = {};
+    if (apis) {
+      Object.entries(apis).forEach(([key, value]) => {
+        if (value && value.endpoint && value.endpoint.startsWith("/api/")) {
+          updatedApis[key] = {
+            ...value,
+            endpoint: `${API_BASE_URL}${value.endpoint}`,
+          };
+        } else {
+          updatedApis[key] = value;
+        }
+      });
+    }
+
     return (
       <div className="landing-page">
         <header className="bg-surface-1 py-4 border-b border-surface-3 sticky top-0 z-10 backdrop-blur-sm">
@@ -101,7 +142,7 @@ export default function LandingPage({ params }) {
         <LandingRenderer
           layout={layout}
           components={components}
-          apis={apis}
+          apis={updatedApis}
           customComponents={customComponents || {}}
         />
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import dynamic from "next/dynamic";
 import {
   Box,
@@ -26,7 +26,11 @@ import {
   HStack,
   IconButton,
   Tooltip,
+  AlertTitle,
+  AlertDescription,
 } from "@chakra-ui/react";
+import { API_BASE_URL } from "../utils/api-config";
+import { listLandingDefs, loadLandingDef } from "../utils/api-client";
 
 // Dynamically import the LandingRenderer to avoid SSR issues
 const LandingRenderer = dynamic(() => import("../components/Landing/Factory"), {
@@ -85,23 +89,86 @@ export default function PreviewPage() {
   const [error, setError] = useState(null);
   const [selectedTemplate, setSelectedTemplate] = useState("minimal");
   const [isLoading, setIsLoading] = useState(false);
+  const [isStaticExport, setIsStaticExport] = useState(true);
+  const [availableTemplates, setAvailableTemplates] = useState({});
+
+  // Function to load a template - wrapped in useCallback to prevent recreation on every render
+  const loadTemplate = useCallback(
+    async (templateName) => {
+      setIsLoading(true);
+
+      try {
+        const template =
+          SAMPLE_TEMPLATES[templateName] || availableTemplates[templateName];
+
+        if (template) {
+          if (template.isExternal) {
+            // Load from external API
+            const data = await loadLandingDef(template.slug);
+            if (data) {
+              const formattedJson = JSON.stringify(data, null, 2);
+              setJsonInput(formattedJson);
+              setLandingData(data);
+              setError(null);
+              setSelectedTemplate(templateName);
+            }
+          } else {
+            // Load from local template
+            const formattedJson = JSON.stringify(template, null, 2);
+            setJsonInput(formattedJson);
+            setLandingData(template);
+            setError(null);
+            setSelectedTemplate(templateName);
+          }
+        }
+      } catch (err) {
+        setError(`Failed to load template: ${err.message}`);
+        toast({
+          title: "Error loading template",
+          description: err.message,
+          status: "error",
+          duration: 3000,
+          isClosable: true,
+        });
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [availableTemplates, toast]
+  );
 
   // Load sample template on initial render
   useEffect(() => {
     loadTemplate(selectedTemplate);
-  }, []);
 
-  // Function to load a template
-  const loadTemplate = (templateName) => {
-    const template = SAMPLE_TEMPLATES[templateName];
-    if (template) {
-      const formattedJson = JSON.stringify(template, null, 2);
-      setJsonInput(formattedJson);
-      setLandingData(template);
-      setError(null);
-      setSelectedTemplate(templateName);
-    }
-  };
+    // Check if we're in a static export by trying to use dynamic features
+    fetch(`${API_BASE_URL}/api/list-landing-defs`)
+      .then((res) => {
+        if (res.ok) {
+          return res.json();
+        }
+        throw new Error("API not available");
+      })
+      .then((data) => {
+        if (data && data.pages) {
+          // Add available landing pages as templates
+          const templates = { ...SAMPLE_TEMPLATES };
+          data.pages.forEach((page) => {
+            templates[page.slug] = {
+              name: page.title,
+              slug: page.slug,
+              isExternal: true,
+            };
+          });
+          setAvailableTemplates(templates);
+          setIsStaticExport(false);
+        }
+      })
+      .catch(() => {
+        setIsStaticExport(true);
+        setAvailableTemplates(SAMPLE_TEMPLATES);
+      });
+  }, [selectedTemplate, loadTemplate]);
 
   // Function to handle JSON changes
   const handleJsonChange = (e) => {
@@ -144,6 +211,17 @@ export default function PreviewPage() {
 
   // Function to load JSON from a URL
   const loadFromUrl = async () => {
+    if (isStaticExport) {
+      toast({
+        title: "Feature not available",
+        description: "Loading from URL is not available in static export mode.",
+        status: "warning",
+        duration: 3000,
+        isClosable: true,
+      });
+      return;
+    }
+
     const url = prompt("Enter the URL of a JSON file to load:");
     if (!url) return;
 
@@ -186,6 +264,17 @@ export default function PreviewPage() {
           real-time.
         </Text>
 
+        {isStaticExport && (
+          <Alert status="warning" mb={6} borderRadius="md">
+            <AlertIcon />
+            <AlertTitle>Static Export Mode</AlertTitle>
+            <AlertDescription>
+              Some features like loading from URL and API functionality are
+              limited in static export mode.
+            </AlertDescription>
+          </Alert>
+        )}
+
         <Tabs
           variant="enclosed"
           colorScheme="primary"
@@ -223,6 +312,13 @@ export default function PreviewPage() {
                         bg="neutral.700"
                       >
                         <option value="minimal">Minimal Template</option>
+                        {Object.entries(availableTemplates)
+                          .filter(([key]) => key !== "minimal")
+                          .map(([key, template]) => (
+                            <option key={key} value={key}>
+                              {template.name || key}
+                            </option>
+                          ))}
                       </Select>
                     </FormControl>
 
@@ -249,13 +345,20 @@ export default function PreviewPage() {
                         </Button>
                       </Tooltip>
 
-                      <Tooltip label="Load from URL">
+                      <Tooltip
+                        label={
+                          isStaticExport
+                            ? "Not available in static export"
+                            : "Load from URL"
+                        }
+                      >
                         <Button
                           size="sm"
                           onClick={loadFromUrl}
                           colorScheme="primary"
                           variant="outline"
                           isLoading={isLoading}
+                          isDisabled={isStaticExport}
                         >
                           Load URL
                         </Button>
@@ -342,10 +445,10 @@ export default function PreviewPage() {
                     Edit the JSON in the left panel and see changes in real-time
                   </Box>
                   <Box as="li" mb={2}>
-                    Use the "Format" button to properly format your JSON
+                    Use the Format button to properly format your JSON
                   </Box>
                   <Box as="li" mb={2}>
-                    Click "Copy" to copy the JSON to clipboard when you're done
+                    Click Copy to copy the JSON to clipboard when you are done
                   </Box>
                   <Box as="li" mb={2}>
                     Choose from templates using the dropdown menu

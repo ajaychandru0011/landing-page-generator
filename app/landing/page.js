@@ -7,6 +7,9 @@ export const metadata = {
   description: "View all generated landing pages",
 };
 
+// Generate static pages at build time
+export const dynamic = 'force-static';
+
 export default function LandingIndexPage() {
   // Dynamically load all landing pages from the landing-defs directory
   const landingDefsDir = path.join(process.cwd(), "landing-defs");

@@ -19,6 +19,7 @@ import {
   Stack,
   Textarea,
 } from "@chakra-ui/react";
+import { submitLeadForm } from "../../utils/api-client";
 
 /**
  * api: { endpoint: string }
@@ -40,13 +41,8 @@ export default function LandingForm({
     const form = Object.fromEntries(new FormData(e.target));
 
     try {
-      const res = await fetch(api.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(Object.entries(form))),
-      });
-
-      if (!res.ok) throw new Error("Network response not ok");
+      // Use the client-side API utility for static export
+      await submitLeadForm(form);
       setStatus("success");
     } catch (err) {
       console.error(err);

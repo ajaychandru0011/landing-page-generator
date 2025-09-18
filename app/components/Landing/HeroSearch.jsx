@@ -24,6 +24,7 @@ import {
   Icon,
 } from "@chakra-ui/react";
 import { SearchIcon } from "@chakra-ui/icons";
+import { searchApps } from "../../utils/api-client";
 
 /**
  * Hero component with search bar for app search functionality
@@ -100,15 +101,8 @@ export default function HeroSearch({
     setShowResults(true);
 
     try {
-      const response = await fetch(
-        `${searchApi}?q=${encodeURIComponent(query)}`
-      );
-
-      if (!response.ok) {
-        throw new Error("Search failed");
-      }
-
-      const data = await response.json();
+      // Use the client-side API utility for static export
+      const data = await searchApps(query);
       setSearchResults(data.results || []);
     } catch (error) {
       console.error("Search error:", error);

@@ -18,7 +18,7 @@
     "HeroSearch": {
       "heading": "Boost Your App's Visibility",
       "subheading": "Search any app below to see how we can improve its ranking and downloads",
-      "backgroundImage": "/images/digital-marketing-bg.svg",
+      "backgroundImage": "",
       "searchPlaceholder": "Search for any app (e.g., Instagram, Spotify)",
       "searchApi": "/api/app-search",
       "cta": { "text": "Free ASO Audit", "href": "#contact" }
